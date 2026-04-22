@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Wied Artha Pratama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'DM Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'DM Sans', sans-serif; }
+        .profile-photo-ring {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            padding: 3px;
+            border-radius: 9999px;
+        }
+        .profile-photo-inner {
+            background: #1e293b;
+            border-radius: 9999px;
+            overflow: hidden;
+            width: 96px;
+            height: 96px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 10px;
+            gap: 4px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .photo-placeholder i { font-size: 28px; color: #475569; }
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3b82f6;
+            position: absolute;
+            left: -5px;
+            top: 6px;
+        }
+        .portfolio-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 py-8 px-4">
+
+<div class="max-w-5xl mx-auto bg-white shadow-2xl rounded-2xl overflow-hidden flex flex-col md:flex-row">
+
+    <!-- SIDEBAR -->
+    <aside class="w-full md:w-[35%] bg-slate-800 text-white p-8 flex flex-col">
+
+        <!-- Photo + Name -->
+        <div class="text-center mb-8">
+            <div class="flex justify-center mb-4">
+                <div class="profile-photo-ring">
+                    <div class="profile-photo-inner" id="photoContainer">
+                        <div class="photo-placeholder" onclick="document.getElementById('photoInput').click()" title="Klik untuk upload foto">
+                            <i class="fas fa-camera"></i>
+                            <span>Upload<br>Foto</span>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto(this)">
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-xl font-bold uppercase tracking-widest leading-tight">Wied Artha<br>Pratama</h1>
+            <p class="text-blue-400 font-medium mt-2 text-sm">Senior Web Developer</p>
+            <p class="text-slate-400 text-xs mt-1">Enterprise Solution Expert</p>
+        </div>
+
+        <!-- Kontak -->
+        <div class="mb-8">
+            <h3 class="text-sm font-bold uppercase tracking-widest border-b border-slate-600 pb-2 mb-4 text-slate-300">Kontak</h3>
+            <ul class="space-y-3 text-sm">
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-map-marker-alt text-blue-400 w-4 mt-0.5"></i>
+                    <span class="text-slate-300">Tangerang, Banten</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-phone text-blue-400 w-4 mt-0.5"></i>
+                    <span class="text-slate-300">081383434386</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fas fa-envelope text-blue-400 w-4 mt-0.5"></i>
+                    <span class="text-slate-300 break-all text-xs">wiedarthapratama@gmail.com</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fab fa-linkedin text-blue-400 w-4 mt-0.5"></i>
+                    <span class="text-slate-300 text-xs">linkedin.com/in/wied-artha-pratama</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Technical Stack -->
+        <div class="mb-8">
+            <h3 class="text-sm font-bold uppercase tracking-widest border-b border-slate-600 pb-2 mb-4 text-slate-300">Technical Stack</h3>
+            <div class="flex flex-wrap gap-2">
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Laravel</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">CodeIgniter</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Flutter</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Golang</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Lumen</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Python</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Django</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Flask</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Node Js</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Express Js</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Next Js</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">MySQL</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">PostgreSQL</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Oracle</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">MongoDB</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">AWS</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">GCP</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">JWT</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Bootstrap CSS</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Tailwind CSS</span>
+                <span class="bg-slate-700 px-2.5 py-1 rounded-md text-xs text-slate-200">Git</span>
+            </div>
+        </div>
+
+        <!-- Keahlian Spesialisasi -->
+        <div class="mb-8">
+            <h3 class="text-sm font-bold uppercase tracking-widest border-b border-slate-600 pb-2 mb-4 text-slate-300">Spesialisasi</h3>
+            <ul class="space-y-2 text-xs text-slate-300">
+                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-400 text-xs"></i> Enterprise Workflow Automation</li>
+                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-400 text-xs"></i> SSO & Authentication System</li>
+                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-400 text-xs"></i> Cloud Cost Optimization</li>
+                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-400 text-xs"></i> GovTech & Fintech Solutions</li>
+                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-400 text-xs"></i> Mobile App (Android/iOS)</li>
+                <li class="flex items-center gap-2"><i class="fas fa-check-circle text-blue-400 text-xs"></i> SAP Integration</li>
+            </ul>
+        </div>
+
+        <!-- Pendidikan -->
+        <div>
+            <h3 class="text-sm font-bold uppercase tracking-widest border-b border-slate-600 pb-2 mb-4 text-slate-300">Pendidikan</h3>
+            <div class="mb-4">
+                <p class="font-semibold text-blue-400 text-sm">Universitas Esa Unggul</p>
+                <p class="text-xs text-slate-300">S1 Teknik Informatika</p>
+                <p class="text-xs text-slate-500">2018 – 2022</p>
+            </div>
+            <div>
+                <p class="font-semibold text-blue-400 text-sm">SMK Yuppentek 2</p>
+                <p class="text-xs text-slate-300">Rekayasa Perangkat Lunak</p>
+                <p class="text-xs text-slate-500">2014 – 2017</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="w-full md:w-[65%] p-8 overflow-y-auto">
+
+        <!-- Ringkasan Profil -->
+        <section class="mb-8">
+            <h2 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2 uppercase tracking-wider">
+                <i class="fas fa-user-circle text-blue-600 text-base"></i> Ringkasan Profil
+            </h2>
+            <p class="text-gray-600 leading-relaxed text-sm text-justify">
+                Software Engineer dengan pengalaman <strong>7+ tahun</strong> dalam membangun ekosistem aplikasi berskala enterprise. Ahli dalam digitalisasi proses bisnis di sektor <strong>GovTech, Fintech, dan Enterprise Solution</strong>. Terbukti berhasil mengelola <strong>30+ aplikasi aktif</strong> dan mengoptimalkan biaya infrastruktur cloud hingga <strong>50%</strong>. Percaya bahwa teknologi harus menjadi solusi efisiensi bisnis — tidak hanya menulis kode berkualitas, tetapi memastikan sistem memberikan dampak finansial positif.
+            </p>
+        </section>
+
+        <!-- Pengalaman Profesional -->
+        <section class="mb-8">
+            <h2 class="text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 uppercase tracking-wider">
+                <i class="fas fa-briefcase text-blue-600 text-base"></i> Pengalaman Profesional
+            </h2>
+
+            <!-- Job 1 -->
+            <div class="mb-7 pl-5 relative border-l-2 border-blue-500">
+                <div class="timeline-dot"></div>
+                <div class="flex justify-between items-start flex-wrap gap-1 mb-1">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm">Senior Web Developer</h3>
+                        <p class="text-blue-600 text-xs font-semibold">PT Pilar Teknologi Solusi · Vendor PT Cikarang Listrindo Tbk</p>
+                    </div>
+                    <span class="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-medium">Jan 2024 – Sekarang</span>
+                </div>
+                <ul class="list-disc list-outside ml-4 text-xs text-gray-600 space-y-1 mt-2">
+                    <li>Mengelola <strong>30+ aplikasi aktif</strong> secara simultan dengan sistem Request Management (NR/CR/Ticket) dalam tim lintas fungsi (PM, QA, Dev) menggunakan metodologi Agile.</li>
+                    <li>Membangun portal <strong>Single Sign-On (SSO)</strong> berbasis JWT dan User AD untuk mengintegrasikan puluhan aplikasi ke dalam satu ekosistem keamanan terpusat.</li>
+                    <li>Merancang sistem <strong>Workflow & Approval</strong> kompleks untuk kebutuhan departemen HR, ICT, GA, Maintenance, dan lainnya.</li>
+                    <li>Mengoptimalkan performa pengiriman email notifikasi massal pada aplikasi kritikal (Hazoc) untuk stabilitas server saat beban tinggi.</li>
+                    <li>Membangun modul reusable (Log Query & HealthCheck) yang diimplementasikan lintas proyek perusahaan.</li>
+                </ul>
+            </div>
+
+            <!-- Job 2 -->
+            <div class="mb-7 pl-5 relative border-l-2 border-slate-300">
+                <div class="timeline-dot bg-slate-400"></div>
+                <div class="flex justify-between items-start flex-wrap gap-1 mb-1">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm">Full Stack Developer & IT Infrastructure Specialist</h3>
+                        <p class="text-blue-600 text-xs font-semibold">PT Mitra Fesyen Global</p>
+                    </div>
+                    <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium">Nov 2021 – Des 2023</span>
+                </div>
+                <ul class="list-disc list-outside ml-4 text-xs text-gray-600 space-y-1 mt-2">
+                    <li>Merancang dan mengimplementasikan aplikasi <strong>Mobile (Flutter)</strong> dan <strong>Web (Laravel/Next.js)</strong> untuk sistem penjualan MFG Wholesale dan Dropship yang terintegrasi.</li>
+                    <li>Menekan biaya operasional server di AWS/GCP hingga <strong>lebih dari 50%</strong> melalui strategi migrasi dan manajemen resource yang efisien.</li>
+                    <li>Mengelola proses rilis aplikasi mobile ke <strong>Google Play Store</strong> dan <strong>Apple App Store</strong> secara berkala.</li>
+                    <li>Berkolaborasi dengan tim Digital Marketing untuk mengintegrasikan <strong>tracking tools (Event Tracking/Pixels)</strong> guna memantau konversi iklan.</li>
+                    <li>Mengelola database MySQL/PostgreSQL dan sistem keamanan fisik (Biometric Access Control).</li>
+                </ul>
+            </div>
+
+            <!-- Job 3 -->
+            <div class="mb-7 pl-5 relative border-l-2 border-slate-300">
+                <div class="timeline-dot bg-slate-400"></div>
+                <div class="flex justify-between items-start flex-wrap gap-1 mb-1">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm">Software Engineer / Web & Mobile Developer</h3>
+                        <p class="text-blue-600 text-xs font-semibold">PT Nawastra Teknologi Nimpuna</p>
+                    </div>
+                    <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium">Sep 2019 – Okt 2021</span>
+                </div>
+                <ul class="list-disc list-outside ml-4 text-xs text-gray-600 space-y-1 mt-2">
+                    <li>Mendigitalisasi sistem di instansi pemerintahan (<strong>Mabes Polri</strong>) — membangun dashboard monitoring berbasis web untuk visibilitas data akurat dan real-time.</li>
+                    <li>Mengembangkan modul perhitungan otomatis <strong>kompensasi, gaji, dan Tunjangan Kinerja (Tunkin)</strong> berdasarkan parameter kehadiran dan kedisiplinan.</li>
+                    <li>Merancang dan mengembangkan aplikasi mobile (Android/iOS) untuk kebutuhan layanan gaya hidup (Booking system).</li>
+                </ul>
+            </div>
+
+            <!-- Job 4 -->
+            <div class="mb-7 pl-5 relative border-l-2 border-slate-300">
+                <div class="timeline-dot bg-slate-400"></div>
+                <div class="flex justify-between items-start flex-wrap gap-1 mb-1">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm">Full Stack Developer</h3>
+                        <p class="text-blue-600 text-xs font-semibold">Wallezz Finansial Teknologi</p>
+                    </div>
+                    <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium">Feb 2018 – Jul 2019</span>
+                </div>
+                <ul class="list-disc list-outside ml-4 text-xs text-gray-600 space-y-1 mt-2">
+                    <li>Merancang dan membangun <strong>RESTful API (Lumen)</strong> untuk mendukung aplikasi mobile dan merchant dalam skala besar.</li>
+                    <li>Berkolaborasi dengan pemerintah daerah untuk mendigitalisasi layanan publik: sistem perizinan hingga pengelolaan pendapatan daerah (<strong>Smart City</strong>).</li>
+                    <li>Mengelola integrasi layanan <strong>PPOB</strong> (pulsa, paket data, tagihan) untuk memastikan transaksi berjalan aman dan stabil.</li>
+                    <li>Berkontribusi dalam pengembangan sistem chat backend menggunakan <strong>Golang & WebSocket</strong> untuk komunikasi real-time.</li>
+                </ul>
+            </div>
+
+            <!-- Job 5 -->
+            <div class="pl-5 relative border-l-2 border-slate-300">
+                <div class="timeline-dot bg-slate-400"></div>
+                <div class="flex justify-between items-start flex-wrap gap-1 mb-1">
+                    <div>
+                        <h3 class="font-bold text-slate-800 text-sm">Web Developer</h3>
+                        <p class="text-blue-600 text-xs font-semibold">CNPLUS Computer Center</p>
+                    </div>
+                    <span class="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-medium">Agt 2017 – Jan 2018</span>
+                </div>
+                <ul class="list-disc list-outside ml-4 text-xs text-gray-600 space-y-1 mt-2">
+                    <li>Mengembangkan sistem pengajuan <strong>dana hibah dan bantuan sosial (Bansos)</strong> untuk pemerintah daerah, meningkatkan transparansi birokrasi.</li>
+                    <li>Merancang <strong>Sistem Informasi Akademik (SIAKAD)</strong> yang mengintegrasikan data mahasiswa, dosen, dan mata kuliah dalam satu platform.</li>
+                    <li>Berkontribusi dalam pengembangan modul inventaris pada sistem <strong>ERP berskala besar</strong> untuk perusahaan konsultan pajak (PB Taxand).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Portfolio -->
+        <section class="mb-8">
+            <h2 class="text-lg font-bold text-slate-800 mb-5 flex items-center gap-2 uppercase tracking-wider">
+                <i class="fas fa-folder-open text-blue-600 text-base"></i> Portfolio & Proyek Unggulan
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <!-- Portfolio 1 -->
+                <div class="portfolio-card bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-100 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-full font-semibold">Enterprise</span>
+                        <span class="text-xs text-slate-500">PT Cikarang Listrindo</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm mb-1">SSO Portal — Single Sign-On System</h4>
+                    <p class="text-xs text-gray-600 mb-3">Portal autentikasi terpusat berbasis JWT dan User Active Directory untuk mengintegrasikan 30+ aplikasi enterprise ke dalam satu ekosistem keamanan.</p>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Laravel</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">JWT</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Active Directory</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio 2 -->
+                <div class="portfolio-card bg-gradient-to-br from-green-50 to-slate-50 border border-green-100 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-green-600 text-white text-xs px-2 py-0.5 rounded-full font-semibold">Enterprise</span>
+                        <span class="text-xs text-slate-500">PT Cikarang Listrindo</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm mb-1">Workflow & Approval System</h4>
+                    <p class="text-xs text-gray-600 mb-3">Sistem workflow & approval kompleks multi-departemen (HR, ICT, GA, Maintenance) dengan notifikasi real-time dan integrasi SAP untuk sinkronisasi data.</p>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Laravel</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">SAP Integration</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">MySQL</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio 6 -->
+                <div class="portfolio-card bg-gradient-to-br from-indigo-50 to-slate-50 border border-indigo-100 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-indigo-600 text-white text-xs px-2 py-0.5 rounded-full font-semibold">Enterprise</span>
+                        <span class="text-xs text-slate-500">PT Cikarang Listrindo</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm mb-1">Web Rekrutmen + Integrasi Data SAP</h4>
+                    <p class="text-xs text-gray-600 mb-3">Platform rekrutmen berbasis web end-to-end — dari posting lowongan, seleksi kandidat, hingga onboarding — terintegrasi langsung dengan SAP untuk sinkronisasi data karyawan secara otomatis.</p>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Laravel</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">SAP Integration</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">MySQL</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio 3 -->
+                <div class="portfolio-card bg-gradient-to-br from-purple-50 to-slate-50 border border-purple-100 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-purple-600 text-white text-xs px-2 py-0.5 rounded-full font-semibold">Mobile + Web</span>
+                        <span class="text-xs text-slate-500">PT Mitra Fesyen Global</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm mb-1">MFG Wholesale & Dropship Platform</h4>
+                    <p class="text-xs text-gray-600 mb-3">Sistem penjualan terintegrasi dengan aplikasi mobile (Flutter) dan web (Laravel/Next.js). Dipublikasikan di Google Play Store dan Apple App Store.</p>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Flutter</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Laravel</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Next.js</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">AWS/GCP</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio 4 -->
+                <div class="portfolio-card bg-gradient-to-br from-orange-50 to-slate-50 border border-orange-100 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-orange-600 text-white text-xs px-2 py-0.5 rounded-full font-semibold">GovTech</span>
+                        <span class="text-xs text-slate-500">Mabes Polri</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm mb-1">Sistem HR & Payroll Kepolisian</h4>
+                    <p class="text-xs text-gray-600 mb-3">Dashboard monitoring dan sistem perhitungan otomatis gaji, kompensasi, serta Tunjangan Kinerja (Tunkin) berdasarkan kehadiran dan kedisiplinan anggota.</p>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Laravel</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">MySQL</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Bootstrap</span>
+                    </div>
+                </div>
+
+                <!-- Portfolio 5 -->
+                <div class="portfolio-card bg-gradient-to-br from-cyan-50 to-slate-50 border border-cyan-100 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="bg-cyan-600 text-white text-xs px-2 py-0.5 rounded-full font-semibold">Fintech</span>
+                        <span class="text-xs text-slate-500">Wallezz Finansial Teknologi</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-sm mb-1">PPOB & Smart City Platform</h4>
+                    <p class="text-xs text-gray-600 mb-3">API microservices (Lumen) untuk layanan PPOB skala besar, digitalisasi layanan publik pemerintah daerah, dan sistem chat real-time berbasis Golang & WebSocket.</p>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Lumen</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">Golang</span>
+                        <span class="bg-slate-200 text-slate-700 text-xs px-2 py-0.5 rounded">WebSocket</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tech Skills Grid -->
+        <section>
+            <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2 uppercase tracking-wider">
+                <i class="fas fa-code text-blue-600 text-base"></i> Keahlian Teknis
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <h4 class="font-semibold text-xs text-slate-700 mb-1 flex items-center gap-1"><i class="fas fa-server text-blue-500"></i> Backend & Cloud</h4>
+                    <p class="text-xs text-gray-600">PHP (Laravel, CI3, Lumen), Golang, JWT, SAP Integration, AWS, GCP, VPS Management, Webhook, Cron Jobs</p>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <h4 class="font-semibold text-xs text-slate-700 mb-1 flex items-center gap-1"><i class="fas fa-mobile-alt text-blue-500"></i> Frontend & Mobile</h4>
+                    <p class="text-xs text-gray-600">Next.js, Tailwind CSS, Bootstrap, jQuery, Flutter (Dart), Geofencing, Webcam Monitoring Security</p>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <h4 class="font-semibold text-xs text-slate-700 mb-1 flex items-center gap-1"><i class="fas fa-database text-blue-500"></i> Database</h4>
+                    <p class="text-xs text-gray-600">MySQL, PostgreSQL — query optimization, schema design, replication</p>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <h4 class="font-semibold text-xs text-slate-700 mb-1 flex items-center gap-1"><i class="fas fa-tools text-blue-500"></i> Tools & Metodologi</h4>
+                    <p class="text-xs text-gray-600">Git, Agile/Scrum, CI/CD, Microservices, REST API, WebSocket, Play Store & App Store Deployment</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+function loadPhoto(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const container = document.getElementById('photoContainer');
+            container.innerHTML = '<img src="' + e.target.result + '" alt="Foto Profil" style="width:100%;height:100%;object-fit:cover;border-radius:9999px;">';
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+
+</body>
+</html>
